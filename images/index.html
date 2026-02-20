@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tree Plantation Tracking System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>🌿 TREE PLANTATION TRACKING SYSTEM 🌿</h2>
+
+
+
+    <hr>
+
+    <h3>Login</h3>
+    <input type="text" id="loginUser" placeholder="Username">
+    <input type="password" id="loginPass" placeholder="Password">
+    <button onclick="loginUser()">Login</button>
+</div>
+
+<script>
+
+
+function login() {
+    let username = document.getElementById("loginUser").value;
+    let password = document.getElementById("loginPass").value;
+
+    let storedPassword = localStorage.getItem(username);
+
+    if(storedPassword === password) {
+        alert("Login Successful 🌿");
+        window.location.href = "menu.html";
+    } else {
+        alert("Invalid Username or Password");
+    }
+}
+</script>
+
+<script src="script.js"></script>
+
+
+
+</body>
+</html>

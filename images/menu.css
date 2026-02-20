@@ -1,0 +1,87 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #1e3c2f, #2e7d32);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    color: white;
+}
+
+/* Title */
+.title {
+    margin-top: 30px;
+    font-size: 28px;
+    letter-spacing: 1px;
+}
+
+/* Glass Container */
+.menu-container {
+    margin-top: 60px;
+    padding: 40px;
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    width: 80%;
+    max-width: 900px;
+}
+
+/* Top Button */
+.top-box {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.top-box button {
+    padding: 18px 40px;
+    font-size: 18px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background: rgba(255,255,255,0.2);
+    color: white;
+    backdrop-filter: blur(10px);
+    transition: 0.3s;
+}
+
+.top-box button:hover {
+    background: rgba(255,255,255,0.4);
+    transform: scale(1.05);
+}
+
+/* Options Layout */
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Glass Buttons */
+.options button {
+    padding: 20px 25px;
+    font-size: 16px;
+    border-radius: 15px;
+    border: none;
+    cursor: pointer;
+    min-width: 160px;
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.15);
+    color: white;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.options button:hover {
+    transform: translateY(-5px);
+    background: rgba(255,255,255,0.3);
+}
+
+/* Color Accents */
+.black { border-left: 4px solid #000; }
+.blue { border-left: 4px solid #42a5f5; }
+.green { border-left: 4px solid #66bb6a; }
+.yellow { border-left: 4px solid #fdd835; }
+.orange { border-left: 4px solid #fb8c00; }

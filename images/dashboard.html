@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Plantation Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard-container">
+
+<h1>🌳 Plantation Dashboard 🌳</h1>
+
+<h3>Add Tree Details</h3>
+
+<input type="text" id="treeName" placeholder="Tree Name">
+<input type="text" id="location" placeholder="Location">
+<input type="date" id="date">
+<input type="text" id="volunteer" placeholder="Planted By (Volunteer Name)">
+<input type="number" id="height" placeholder="Tree Height (cm)">
+
+<select id="health">
+<option>Healthy</option>
+<option>Needs Attention</option>
+<option>Dead</option>
+</select>
+
+<input type="date" id="lastCheck">
+
+<button onclick="addTree()">Add Tree</button>
+
+<div class="report-box">
+    <h2>Summary Overview</h2>
+
+<div class="summary-container">
+
+    <div class="card">
+        <h3>Total Trees</h3>
+        <p id="summaryTotal">3</p>
+    </div>
+
+    <div class="card">
+        <h3>Active Trees</h3>
+        <p id="summaryActive">2</p>
+    </div>
+
+    <div class="card">
+        <h3>Waste Trees</h3>
+        <p id="summaryWaste">1</p>
+    </div>
+
+</div>
+
+    <h3>Dashboard Report</h3>
+    <p>Total Trees Planted: <span id="total">3</span></p>
+    <p>Survival Rate: <span id="rate">50%</span></p>
+</div>
+<h2>Address Wise Plantation</h2>
+
+<table>
+<tr>
+<th>Location</th>
+<th>Total Trees</th>
+<th>Water Level</th>
+</tr>
+
+<tr>
+<td>Khopoli</td>
+<td>20</td>
+<td>
+70%
+<div class="progress">
+<div class="progress-bar" style="width:70%"></div>
+</div>
+</td>
+</tr>
+
+<tr>
+<td>Mumbai</td>
+<td>15</td>
+<td>
+50%
+<div class="progress">
+<div class="progress-bar" style="width:50%"></div>
+</div>
+</td>
+</tr>
+
+</table>
+<h2>Registered User Details</h2>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Location</th>
+<th>Trees Planted</th>
+</tr>
+
+<tr>
+<td>Vedika</td>
+<td>Khopoli</td>
+<td>10</td>
+</tr>
+
+<tr>
+<td>Riya</td>
+<td>Mumbai</td>
+<td>8</td>
+</tr>
+
+<tr>
+<td>Vishakha</td>
+<td>Khopoli</td>
+<td>7</td>
+</tr>
+
+<tr>
+<td>srushti</td>
+<td>Khopoli</td>
+<td>8</td>
+</tr>
+
+<tr>
+<td>Tanvi</td>
+<td>Khopoli</td>
+<td>5</td>
+</tr>
+
+</table>
+<h2>Plant Growth Report</h2>
+<canvas id="growthChart"></canvas>
+
+
+<button onclick="reminder()">Send Watering Reminder</button>
+<button onclick="saveTreeData()">Save Data Permanently</button>
+</div>
+
+<script>
+let total = 1;
+let alive = 1;
+function addTree() {
+    total++;
+    var health = document.getElementById("health").value;
+
+    if(health !== "Dead") {  
+        alive++;
+    }
+
+    document.getElementById("total").innerText = total;
+    document.getElementById("rate").innerText =
+        ((alive/total)*100).toFixed(1) + "%";
+
+    // Summary cards update
+    document.getElementById("summaryTotal").innerText = total;
+    document.getElementById("summaryActive").innerText = alive;
+    document.getElementById("summaryWaste").innerText = total - alive;
+
+    alert("Tree Added Successfully 🌱");
+}
+
+function reminder() {
+    alert("Volunteer Notified for Watering & Growth Update 🌿");
+}
+
+function logoutUser() {
+    window.location.href = "index.html";
+}
+
+// GRAPH
+const ctx = document.getElementById('growthChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: ['Day', 'Week', 'Month'],
+        datasets: [{
+            label: 'Trees Growth',
+            data: [5, 20, 60],
+            backgroundColor: ['#4CAF50', '#66bb6a', '#81c784']
+        }]
+    }
+});
+</script>
+</body>
+<script src="js/chart.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+function saveTreeData() {
+
+    const treeData = {
+        treeName: document.getElementById("treeName").value,
+        location: document.getElementById("location").value,
+        date: document.getElementById("date").value,
+        volunteer: document.getElementById("volunteer").value,
+        height: document.getElementById("height").value,
+        health: document.getElementById("health").value,
+        lastCheck: document.getElementById("lastCheck").value
+    };
+
+    fetch("http://localhost:5000/save", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(treeData)
+    })
+    .then(response => response.json())
+    .then(result => {
+        alert("Data Saved Successfully 🌿");
+        console.log(result);
+    })
+    .catch(error => {
+        console.error("Error:", error);
+        alert("Error saving data");
+    });
+}
